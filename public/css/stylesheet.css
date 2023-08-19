@@ -1,0 +1,15 @@
+footer{ /*Este estilo diz respeito ao footer*/
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #1e2022;
+    padding: 5px;
+    text-align: center;
+    color: white;
+    position: fixed;
+    z-index: 999;
+}
+.home{ /*Este estilo é referente a uma div na página Home*/
+    text-align: center;
+    margin-top: 50px;
+}
