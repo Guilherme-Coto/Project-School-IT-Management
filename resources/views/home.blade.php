@@ -4,7 +4,7 @@
     <div class="home mb-5">
         <h1 class="display-1"><b>Home</b></h1>
     </div> 
-    <div class="card-group m-5">
+    <div class="card-group divcenter">
     <div class="card text-white bg-dark m-3" style="max-width: 18rem;">
         <div class="card-header">Manutenção</div>
             <div class="card-body">

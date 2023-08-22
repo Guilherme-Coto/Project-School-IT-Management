@@ -18,7 +18,7 @@
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav">
                 <li class="nav-item">
-                    <a class="nav-link" href="/">Manutenção</a>
+                    <a class="nav-link" href="/manutencao">Manutenção</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="/">Requisição</a>

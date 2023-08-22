@@ -13,3 +13,7 @@ footer{ /*Este estilo diz respeito ao footer*/
     text-align: center;
     margin-top: 50px;
 }
+.divcenter{ /*Este estilo centra uma div*/
+    margin-top: 10%;
+    margin-left: 15%;
+}

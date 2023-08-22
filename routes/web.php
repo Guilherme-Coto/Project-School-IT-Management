@@ -2,6 +2,9 @@
 
 use Illuminate\Support\Facades\Route;
 
+use App\Http\Controllers\ManagementController;
+use App\Models\Maintenance;
+
 /*
 -------------------------------------------------------------------
                 EXPLICAÇÃO DAS ROTAS
@@ -16,6 +19,15 @@ deste site. Para uma explicação consulte a documentação oficial do laravel o
 site pode ter feito dependendo da boa vontade do criador desta Web Application.
 */
 
+//rota para a página de home
 Route::get('/', function () {
     return view('home');
 });
+
+//estas são as rotas por detrás do funcionamento da página "Manutenções"
+Route::get('/manutencao', [ManagementController::class, 'listMaintenances']);
+Route::get('/manutencao/adicionar', [ManagementController::class, 'addMaintenance']);
+Route::put('/manutencao/guardar', [ManagementController::class, 'saveMaintenance']);
+Route::get('/manutencao/editar/{id}', [ManagementController::class, 'editMaintenance']);
+Route::put('/manutencao/atualizar/{id}', [ManagementController::class, 'updateMaintenance']);
+Route::delete('/manutencao/eliminar/{id}', [ManagementController::class, 'deleteMaintenance']);
