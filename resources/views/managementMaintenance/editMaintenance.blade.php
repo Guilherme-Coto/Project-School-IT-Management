@@ -31,7 +31,7 @@
             <input type="date" id="exitTime" name="exitTime">
         </div>
         <br>
-        <input type="submit" class="btn btn-outline-secondary">
+        <input type="submit" class="btn btn-outline-dark">
         </form>
         <br><br>
     </div>

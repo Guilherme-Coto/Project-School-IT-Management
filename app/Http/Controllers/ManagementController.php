@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\Maintenance;
+use App\Models\Maintenance; //modelo da base de dados manutenção
+use App\Models\Requisition;//modelo da base de dados requisição
+use Symfony\Contracts\Service\Attribute\Required;
 
 class ManagementController extends Controller
 {
@@ -44,5 +46,39 @@ class ManagementController extends Controller
     public function deleteMaintenance($id){
         Maintenance::findOrFail($id)->delete();
         return redirect('/manutencao');
+    }
+
+    //estes métodos agora são da página de requisição
+    public function listRequisitions(){
+        $requisitions = Requisition::all();
+        return view('managementRequisition.requisition', ['requisitions' => $requisitions]);
+    }
+    public function addRequisition(){
+        return view('managementRequisition.addRequisition');
+    }
+    public function saveRequisition(Request $request){
+        $requisition = new Requisition();  
+
+        $requisition->equipment = $request->equipment;
+        $requisition->comments = $request->comments;
+        $requisition->requestBy = $request->requestBy;
+        $requisition->receivedBy = $request->receivedBy;
+        $requisition->state = $request->state;
+        $requisition->exitTime = $request->exitTime;
+
+        $requisition->save();
+        return redirect('/requisicao');
+    }
+    public function editRequisition($id){
+        $requisition = Requisition::findOrFail($id); 
+        return view('managementRequisition.editRequisition', ['requisition' => $requisition]);
+    }
+    public function updateRequisition(Request $request){
+        Requisition::findOrFail($request->id)->update($request->all());
+        return redirect('/requisicao');
+    }
+    public function deleteRequisition($id){
+        Requisition::findOrFail($id)->delete();
+        return redirect('/requisicao');
     }
 }

@@ -15,7 +15,7 @@ das rotas. As rotas são basicamente uma maneira de navegar pelo website. O exem
 o utilizador dê o endereço do site e uma '/' a seguir, este será enviado para a página home. 
 Por boas regras de organização recomendo estritamente no caso de adicionarem novas páginas a seguir o mesmo
 padrão de boas regras de programação e organização para pessoas futuras fazerem também a manutençãp
-deste site. Para uma explicação consulte a documentação oficial do laravel ou um manual que este
+deste código. Para uma explicação consulte a documentação oficial do laravel ou um manual que este
 site pode ter feito dependendo da boa vontade do criador desta Web Application.
 */
 
@@ -31,3 +31,12 @@ Route::put('/manutencao/guardar', [ManagementController::class, 'saveMaintenance
 Route::get('/manutencao/editar/{id}', [ManagementController::class, 'editMaintenance']);
 Route::put('/manutencao/atualizar/{id}', [ManagementController::class, 'updateMaintenance']);
 Route::delete('/manutencao/eliminar/{id}', [ManagementController::class, 'deleteMaintenance']);
+
+//estas são as rotas por detrás do funcionamento da página "Requisições"
+Route::get('/requisicao', [ManagementController::class, 'listRequisitions']);
+Route::get('/requisicao/adicionar', [ManagementController::class, 'addRequisition']);
+Route::put('/requisicao/guardar', [ManagementController::class, 'saveRequisition']);
+Route::get('/requisicao/editar/{id}', [ManagementController::class, 'editRequisition']);
+Route::put('/requisicao/atualizar/{id}', [ManagementController::class, 'updateRequisition']);
+Route::delete('/requisicao/eliminar/{id}', [ManagementController::class, 'deleteRequisition']);
+

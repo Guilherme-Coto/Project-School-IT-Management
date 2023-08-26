@@ -21,13 +21,13 @@
                     <a class="nav-link" href="/manutencao">Manutenção</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="/">Requisição</a>
+                    <a class="nav-link" href="/requisicao">Requisição</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="/">Portáteis</a>
+                    <a class="nav-link" href="/portateis">Portáteis</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="/">Computadores</a>
+                    <a class="nav-link" href="/computadores">Computadores</a>
                 </li>
             </ul>
         </div>

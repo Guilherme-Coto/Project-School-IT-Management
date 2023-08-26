@@ -1,5 +1,5 @@
 @extends('templates.main')
-@section('titulo','Adicionar registo de manutenção')
+@section('titulo','Manutenção')
 @section('conteudo')
     <h2 class="text-center mt-4">Manutenções</h2>
     <a href="/manutencao/adicionar" class="btn btn-outline-dark m-3">Adicionar <ion-icon name="add-circle-outline"></ion-icon></a>
