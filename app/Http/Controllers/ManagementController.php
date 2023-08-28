@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Maintenance; //modelo da base de dados manutenção
 use App\Models\Requisition;//modelo da base de dados requisição
 use App\Models\Laptop; //modelo da base de dados dos portáteis
+use App\Models\Computer; //modelo da base de dados dos computadores
 
 class ManagementController extends Controller
 {
@@ -114,5 +115,37 @@ class ManagementController extends Controller
     public function deleteLaptop($id){
         $laptop = Laptop::findOrFail($id)->delete();
         return redirect('/portateis');
+    }
+
+    //estes são os métodos da página Computadores
+    public function listComputers(){
+        $computers = Computer::orderBy('hostname')->get(); //ordena por hostname
+        return view('managementComputer.computer', ['computers' => $computers]);
+    }
+    public function addComputer(){
+        return view('managementComputer.addComputer');
+    }
+    public function saveComputer(Request $request){
+        $computer = new Computer();
+
+        $computer->hostname = $request->hostname;
+        $computer->macadress = $request->macadress;
+        $computer->comments = $request->comments;
+        $computer->state = "Sem Problemas";
+
+        $computer->save();
+        return redirect('/computadores');
+    }
+    public function editComputer($id){
+        $computer = Computer::findOrFail($id);
+        return view('managementComputer.editComputer', ['computer' => $computer]);
+    }
+    public function updateComputer(Request $request){
+        $computer = Computer::findOrFail($request->id)->update();
+        return redirect('/computadores');
+    }
+    public function deleteComputer($id){
+        $computer = Computer::findOrFail($id)->delete();
+        return redirect('/computadores');
     }
 }

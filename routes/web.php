@@ -47,3 +47,11 @@ Route::put('/portateis/guardar', [ManagementController::class, 'saveLaptop']);
 Route::get('/portateis/editar/{id}', [ManagementController::class, 'editLaptop']);
 Route::put('/portateis/atualizar/{id}', [ManagementController::class, 'updateLaptop']);
 Route::delete('/portateis/eliminar/{id}', [ManagementController::class, 'deleteLaptop']);
+
+//estas são as rotas por detrás do funcionamento da página "Computadores"
+Route::get('/computadores', [ManagementController::class, 'listComputers']);
+Route::get('/computadores/adicionar', [ManagementController::class, 'addComputer']);
+Route::put('/computadores/guardar', [ManagementController::class, 'saveComputer']);
+Route::get('/computadores/editar/{id}', [ManagementController::class, 'editComputer']);
+Route::put('/computadores/atualizar/{id}', [ManagementController::class, 'updateComputer']);
+Route::delete('/computadores/eliminar/{id}', [ManagementController::class, 'deleteComputer']);
