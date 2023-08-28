@@ -17,6 +17,7 @@
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav">
+                @auth <!--Verifica se o utilizador está logado-->                    
                 <li class="nav-item">
                     <a class="nav-link" href="/manutencao">Manutenção</a>
                 </li>
@@ -29,6 +30,19 @@
                 <li class="nav-item">
                     <a class="nav-link" href="/computadores">Computadores</a>
                 </li>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="nav-link">Logout <ion-icon name="log-out-outline"></ion-icon></button>
+                </form>
+                @endauth
+                @guest                    
+                <li class="nav-item">
+                    <a class="nav-link" href="/login">Login <ion-icon name="log-in-outline"></ion-icon></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/register">Registrar <ion-icon name="people-circle-outline"></ion-icon></a>
+                </li>
+                @endguest
             </ul>
         </div>
     </nav>

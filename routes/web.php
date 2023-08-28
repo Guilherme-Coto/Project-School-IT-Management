@@ -55,3 +55,14 @@ Route::put('/computadores/guardar', [ManagementController::class, 'saveComputer'
 Route::get('/computadores/editar/{id}', [ManagementController::class, 'editComputer']);
 Route::put('/computadores/atualizar/{id}', [ManagementController::class, 'updateComputer']);
 Route::delete('/computadores/eliminar/{id}', [ManagementController::class, 'deleteComputer']);
+
+//rotas de autenticação
+Route::middleware([
+    'auth:sanctum',
+    config('jetstream.auth_session'),
+    'verified',
+])->group(function () {
+    Route::get('/dashboard', function () {
+        return view('home');
+    })->name('dashboard');
+});

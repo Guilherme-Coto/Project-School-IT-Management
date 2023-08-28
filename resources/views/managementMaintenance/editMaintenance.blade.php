@@ -28,7 +28,7 @@
         <br>
         <div class="form-group">
             <label for="exitTime">Data da saída:</label>
-            <input type="date" id="exitTime" name="exitTime">
+            <input type="date" id="exitTime" name="exitTime" value="{{$maintenance->exitTime}}">
         </div>
         <br>
         <input type="submit" class="btn btn-outline-dark">
