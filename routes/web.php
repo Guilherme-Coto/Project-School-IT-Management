@@ -40,3 +40,10 @@ Route::get('/requisicao/editar/{id}', [ManagementController::class, 'editRequisi
 Route::put('/requisicao/atualizar/{id}', [ManagementController::class, 'updateRequisition']);
 Route::delete('/requisicao/eliminar/{id}', [ManagementController::class, 'deleteRequisition']);
 
+//estas são as rotas por detrás do funcionamento da página "Portáteis"
+Route::get('/portateis', [ManagementController::class, 'listLaptops']);
+Route::get('/portateis/adicionar', [ManagementController::class, 'addLaptop']);
+Route::put('/portateis/guardar', [ManagementController::class, 'saveLaptop']);
+Route::get('/portateis/editar/{id}', [ManagementController::class, 'editLaptop']);
+Route::put('/portateis/atualizar/{id}', [ManagementController::class, 'updateLaptop']);
+Route::delete('/portateis/eliminar/{id}', [ManagementController::class, 'deleteLaptop']);

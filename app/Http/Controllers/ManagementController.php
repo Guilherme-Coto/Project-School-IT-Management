@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Maintenance; //modelo da base de dados manutenção
 use App\Models\Requisition;//modelo da base de dados requisição
-use Symfony\Contracts\Service\Attribute\Required;
+use App\Models\Laptop; //modelo da base de dados dos portáteis
 
 class ManagementController extends Controller
 {
@@ -80,5 +80,39 @@ class ManagementController extends Controller
     public function deleteRequisition($id){
         Requisition::findOrFail($id)->delete();
         return redirect('/requisicao');
+    }
+
+    //estes métodos são referentes à página dos portáteis
+    public function listLaptops(){
+        $laptops = Laptop::all();
+        return view('managementLaptop.laptop' , ['laptops' => $laptops]);
+    }
+    public function addLaptop(){
+        return view('managementLaptop.addLaptop');
+    }
+    public function saveLaptop(Request $request){
+        $laptop = new Laptop();
+
+        $laptop->equipment = $request->equipment;
+        $laptop->comments = $request->comments;
+        $laptop->owner = $request->owner;
+        $laptop->receivedBy = $request->receivedBy;
+        $laptop->state = $request->state;
+        $laptop->arriveTime = $request->arriveTime;
+
+        $laptop->save();
+        return redirect('/portateis');
+    }
+    public function editLaptop($id){
+        $laptop = Laptop::findOrFail($id);
+        return view('managementLaptop.editLaptop', ['laptop' => $laptop]);
+    }
+    public function updateLaptop(Request $request){
+        $laptop = Laptop::findOrFail($request->id)->update($request->all());
+        return redirect('/portateis');
+    }
+    public function deleteLaptop($id){
+        $laptop = Laptop::findOrFail($id)->delete();
+        return redirect('/portateis');
     }
 }
