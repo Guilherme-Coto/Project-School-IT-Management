@@ -141,7 +141,7 @@ class ManagementController extends Controller
         return view('managementComputer.editComputer', ['computer' => $computer]);
     }
     public function updateComputer(Request $request){
-        $computer = Computer::findOrFail($request->id)->update();
+        $computer = Computer::findOrFail($request->id)->update($request->all());
         return redirect('/computadores');
     }
     public function deleteComputer($id){

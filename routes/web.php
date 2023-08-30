@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\ManagementController;
+use App\Http\Controllers\UserController;
 use App\Models\Maintenance;
 
 /*
@@ -25,36 +26,36 @@ Route::get('/', function () {
 });
 
 //estas são as rotas por detrás do funcionamento da página "Manutenções"
-Route::get('/manutencao', [ManagementController::class, 'listMaintenances']);
-Route::get('/manutencao/adicionar', [ManagementController::class, 'addMaintenance']);
-Route::put('/manutencao/guardar', [ManagementController::class, 'saveMaintenance']);
-Route::get('/manutencao/editar/{id}', [ManagementController::class, 'editMaintenance']);
-Route::put('/manutencao/atualizar/{id}', [ManagementController::class, 'updateMaintenance']);
-Route::delete('/manutencao/eliminar/{id}', [ManagementController::class, 'deleteMaintenance']);
+Route::get('/manutencao', [ManagementController::class, 'listMaintenances'])->middleware('registado');
+Route::get('/manutencao/adicionar', [ManagementController::class, 'addMaintenance'])->middleware('normal');
+Route::put('/manutencao/guardar', [ManagementController::class, 'saveMaintenance'])->middleware('normal');
+Route::get('/manutencao/editar/{id}', [ManagementController::class, 'editMaintenance'])->middleware('hard');
+Route::put('/manutencao/atualizar/{id}', [ManagementController::class, 'updateMaintenance'])->middleware('hard');
+Route::delete('/manutencao/eliminar/{id}', [ManagementController::class, 'deleteMaintenance'])->middleware('hard');
 
 //estas são as rotas por detrás do funcionamento da página "Requisições"
-Route::get('/requisicao', [ManagementController::class, 'listRequisitions']);
-Route::get('/requisicao/adicionar', [ManagementController::class, 'addRequisition']);
-Route::put('/requisicao/guardar', [ManagementController::class, 'saveRequisition']);
-Route::get('/requisicao/editar/{id}', [ManagementController::class, 'editRequisition']);
-Route::put('/requisicao/atualizar/{id}', [ManagementController::class, 'updateRequisition']);
-Route::delete('/requisicao/eliminar/{id}', [ManagementController::class, 'deleteRequisition']);
+Route::get('/requisicao', [ManagementController::class, 'listRequisitions'])->middleware('registado');
+Route::get('/requisicao/adicionar', [ManagementController::class, 'addRequisition'])->middleware('normal');
+Route::put('/requisicao/guardar', [ManagementController::class, 'saveRequisition'])->middleware('normal');
+Route::get('/requisicao/editar/{id}', [ManagementController::class, 'editRequisition'])->middleware('hard');
+Route::put('/requisicao/atualizar/{id}', [ManagementController::class, 'updateRequisition'])->middleware('hard');
+Route::delete('/requisicao/eliminar/{id}', [ManagementController::class, 'deleteRequisition'])->middleware('hard');
 
 //estas são as rotas por detrás do funcionamento da página "Portáteis"
-Route::get('/portateis', [ManagementController::class, 'listLaptops']);
-Route::get('/portateis/adicionar', [ManagementController::class, 'addLaptop']);
-Route::put('/portateis/guardar', [ManagementController::class, 'saveLaptop']);
-Route::get('/portateis/editar/{id}', [ManagementController::class, 'editLaptop']);
-Route::put('/portateis/atualizar/{id}', [ManagementController::class, 'updateLaptop']);
-Route::delete('/portateis/eliminar/{id}', [ManagementController::class, 'deleteLaptop']);
+Route::get('/portateis', [ManagementController::class, 'listLaptops'])->middleware('registado');
+Route::get('/portateis/adicionar', [ManagementController::class, 'addLaptop'])->middleware('normal');
+Route::put('/portateis/guardar', [ManagementController::class, 'saveLaptop'])->middleware('normal');
+Route::get('/portateis/editar/{id}', [ManagementController::class, 'editLaptop'])->middleware('hard');
+Route::put('/portateis/atualizar/{id}', [ManagementController::class, 'updateLaptop'])->middleware('hard');
+Route::delete('/portateis/eliminar/{id}', [ManagementController::class, 'deleteLaptop'])->middleware('hard');
 
 //estas são as rotas por detrás do funcionamento da página "Computadores"
-Route::get('/computadores', [ManagementController::class, 'listComputers']);
-Route::get('/computadores/adicionar', [ManagementController::class, 'addComputer']);
-Route::put('/computadores/guardar', [ManagementController::class, 'saveComputer']);
-Route::get('/computadores/editar/{id}', [ManagementController::class, 'editComputer']);
-Route::put('/computadores/atualizar/{id}', [ManagementController::class, 'updateComputer']);
-Route::delete('/computadores/eliminar/{id}', [ManagementController::class, 'deleteComputer']);
+Route::get('/computadores', [ManagementController::class, 'listComputers'])->middleware('normal');
+Route::get('/computadores/adicionar', [ManagementController::class, 'addComputer'])->middleware('hard');
+Route::put('/computadores/guardar', [ManagementController::class, 'saveComputer'])->middleware('hard');
+Route::get('/computadores/editar/{id}', [ManagementController::class, 'editComputer'])->middleware('hard');
+Route::put('/computadores/atualizar/{id}', [ManagementController::class, 'updateComputer'])->middleware('hard');
+Route::delete('/computadores/eliminar/{id}', [ManagementController::class, 'deleteComputer'])->middleware('hard'); 
 
 //rotas de autenticação
 Route::middleware([
@@ -66,3 +67,9 @@ Route::middleware([
         return view('home');
     })->name('dashboard');
 });
+
+//rotas da página da gestão de utilizadores
+Route::get('/gerirUsers', [UserController::class, 'listUsers'])->middleware('superuser');
+Route::get('/gerirUsers/editar/{id}', [UserController::class, 'editUser'])->middleware('superuser');
+Route::put('/gerirUsers/atualizar/{id}', [UserController::class, 'updateUser'])->middleware('superuser');
+Route::delete('/gerirUsers/eliminar/{id}', [UserController::class, 'deleteUser'])->middleware('superuser'); 
